@@ -1,0 +1,32 @@
+function [Rempl, Reg, Alm, step] = grafcet(Dcy, Au, h1, h2)
+% GRAFCET du procede a 4 cuves (mise en equation)
+persistent X0 X1 X2 X3
+if isempty(X0)
+    X0 = true; X1 = false; X2 = false; X3 = false;   % etape initiale X0
+end
+
+% ----- receptivites -----
+dcy = Dcy > 0.5;   au = Au > 0.5;
+b1  = (h1 >= 12) && (h2 >= 12);     % niveaux de consigne atteints
+sh  = (h1 >= 20) || (h2 >= 20);     % seuil haut (alarme)
+sb  = (h1 < 18)  && (h2 < 18);      % retour zone sure
+
+% ----- conditions de franchissement -----
+CF1 = X0 && dcy;
+CF2 = X1 && b1;
+CF3 = X2 && sh;
+CF4 = X3 && sb;
+CF5 = X2 && au;
+
+% ----- activation des etapes (forme a memoire) -----
+nX0 = (CF5 || X0) && ~CF1;
+nX1 = (CF1 || X1) && ~CF2;
+nX2 = (CF2 || CF4 || X2) && ~(CF3 || CF5);
+nX3 = (CF3 || X3) && ~CF4;
+X0 = nX0; X1 = nX1; X2 = nX2; X3 = nX3;
+
+% ----- sorties (actions) -----
+Rempl = double(X1);
+Reg   = double(X2);
+Alm   = double(X3);
+step  = double(1*X1 + 2*X2 + 3*X3);   % numero de l'etape active (0..3)
