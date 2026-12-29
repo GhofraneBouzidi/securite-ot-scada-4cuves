@@ -86,3 +86,4 @@ et s'en protéger impose de changer cette structure (capteur ajouté, observateu
 ## Références
 - K. H. Johansson, *The Quadruple-Tank Process*, IEEE TCST, 2000.
 - A. Teixeira, H. Sandberg, K. H. Johansson, *Revealing Stealthy Attacks in Control Systems*.
+- J.-Y. Keller, K. Chabir, D. Sauter, *Input reconstruction for networked control systems subject to deception attacks and data losses on control signals*, International Journal of Systems Science, 2016, vol. 47, no. 4, pp. 814-820.
